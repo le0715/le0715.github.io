@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal homepage of le0715 — portfolio, skills, projects, and contact details." />
+  <title>le0715 — Personal Homepage</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #121826;
+      --bg-card: #161e2e;
+      --text: #e6edf7;
+      --text-muted: #9aa7bd;
+      --border: #253047;
+      --accent: #60a5fa;
+      --accent-strong: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --success: #34d399;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --max-width: 1040px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --success: #059669;
+      --shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent-strong), #8b5cf6);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .profile-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 0.92rem;
+    }
+
+    .meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      font-weight: 500;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-header {
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .copy-feedback {
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <!-- EDIT: Replace with your name or handle -->
+        <span>le0715</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+        <span id="themeIcon" aria-hidden="true">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="badge">Personal Homepage</div>
+        <h1 id="hero-heading">
+          <!-- EDIT: Replace with your preferred display name and greeting -->
+          Hi, I'm <span>le0715</span>.
+        </h1>
+        <p class="hero-subtitle">
+          <!-- EDIT: Replace this short bio with your role, interests, and what you build -->
+          Welcome to my personal corner of the web. I'm a developer and builder exploring software,
+          web technologies, and practical side projects.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects</a>
+          <a class="btn btn-secondary" href="https://github.com/le0715" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+
+      <!-- Quick Personal Details Card -->
+      <aside class="profile-card" aria-label="Personal details">
+        <!-- EDIT: Update initials, name, role, and quick details -->
+        <div class="avatar" aria-hidden="true">L</div>
+        <div class="profile-name">le0715</div>
+        <div class="profile-role">Developer · Creator (Update your title)</div>
+        <ul class="meta-list">
+          <li>
+            <span class="meta-label">Location</span>
+            <span class="meta-value">Your City / Country</span>
+          </li>
+          <li>
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Web &amp; Software</span>
+          </li>
+          <li>
+            <span class="meta-label">GitHub</span>
+            <span class="meta-value"><a href="https://github.com/le0715" target="_blank" rel="noopener noreferrer">@le0715</a></span>
+          </li>
+          <li>
+            <span class="meta-label">Email</span>
+            <span class="meta-value"><a href="mailto:ahmoi899@gmail.com">ahmoi899@gmail.com</a></span>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="about-heading">About Me</h2>
+        <p class="section-desc">A quick snapshot of who I am, what I enjoy working on, and my background.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Background</h3>
+          <p>
+            <!-- EDIT: Add your education, career journey, or personal story -->
+            Tell visitors about your journey—what sparked your interest in technology, what you're
+            currently studying or working on, and the kinds of problems you love solving.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Currently</h3>
+          <p>
+            <!-- EDIT: Add what you're currently learning, building, or open to -->
+            Building out this personal site at <strong>le0715.github.io</strong>, experimenting with new
+            tools, and sharing code and ideas on GitHub.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="skills-heading">Skills &amp; Interests</h2>
+        <p class="section-desc">Customize these categories with the languages, frameworks, and tools you use.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Frontend &amp; Web</h3>
+          <p>Building clean, responsive, and accessible interfaces for the web.</p>
+          <div class="tag-list">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Programming &amp; Tools</h3>
+          <p>Version control, automation, and everyday development workflows.</p>
+          <div class="tag-list">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">CLI</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Learning Next</h3>
+          <p>Areas and technologies I'm actively exploring and practicing.</p>
+          <div class="tag-list">
+            <span class="tag">Backend APIs</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Open Source</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <p class="section-desc">Selected repositories and personal work. Replace the placeholders with your own projects.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>le0715.github.io</h3>
+          <p>My personal homepage and portfolio hosted on GitHub Pages, built with clean HTML, CSS, and vanilla JavaScript.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+          <a class="project-link" href="https://github.com/le0715/le0715.github.io" target="_blank" rel="noopener noreferrer">
+            View Repository →
+          </a>
+        </article>
+
+        <article class="card">
+          <h3>Featured Project (Placeholder)</h3>
+          <p>Add a description of another project you've built—what problem it solves, how it works, and what you learned.</p>
+          <div class="tag-list">
+            <span class="tag">Project Tag</span>
+            <span class="tag">Tech Stack</span>
+          </div>
+          <a class="project-link" href="https://github.com/le0715" target="_blank" rel="noopener noreferrer">
+            Browse GitHub →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-box">
+        <div>
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+          <p class="section-desc">Feel free to reach out via email or connect on GitHub.</p>
+          <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:ahmoi899@gmail.com">Email Me</a>
+          <button class="btn btn-secondary" id="copyEmailBtn" type="button" data-email="ahmoi899@gmail.com">Copy Email</button>
+          <a class="btn btn-secondary" href="https://github.com/le0715" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> le0715. All rights reserved.</span>
+      <span>Built for <a href="https://le0715.github.io">le0715.github.io</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const yearEl = document.getElementById("year");
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const feedback = document.getElementById("copyFeedback");
+
+      yearEl.textContent = new Date().getFullYear();
+
+      function applyTheme(theme) {
+        if (theme === "light") {
+          root.setAttribute("data-theme", "light");
+          icon.textContent = "🌙";
+        } else {
+          root.removeAttribute("data-theme");
+          icon.textContent = "☀️";
+        }
+      }
+
+      const savedTheme = localStorage.getItem("theme");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
+
+      toggle.addEventListener("click", function () {
+        const nextTheme = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        localStorage.setItem("theme", nextTheme);
+        applyTheme(nextTheme);
+      });
+
+      copyBtn.addEventListener("click", async function () {
+        const email = copyBtn.getAttribute("data-email");
+        try {
+          await navigator.clipboard.writeText(email);
+          feedback.textContent = "Copied " + email + " to clipboard.";
+        } catch (err) {
+          feedback.textContent = "Email: " + email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
